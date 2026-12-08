@@ -37,19 +37,38 @@ function cabinet(game) {
   ]);
 }
 
-// ---- PLAY button sound: the classic two-note coin chime ----
+// ---- PLAY button sound: a clicky arcade button (plastic click + low thunk) ----
 let sfx;
-function coinSound() {
+function clickSound() {
   if (localStorage.getItem("pdo-music") === "off") return; // they chose no sound
   sfx ||= new (window.AudioContext || window.webkitAudioContext)();
   if (sfx.state === "suspended") sfx.resume();
-  [[988, 0, 0.08], [1319, 0.08, 0.4]].forEach(([freq, start, len]) => {
-    const t = sfx.currentTime + start;
+  const now = sfx.currentTime;
+
+  // the click: a tiny burst of high-passed noise
+  const buf = sfx.createBuffer(1, Math.ceil(sfx.sampleRate * 0.025), sfx.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+  const click = sfx.createBufferSource();
+  const hp = sfx.createBiquadFilter();
+  const clickGain = sfx.createGain();
+  click.buffer = buf;
+  hp.type = "highpass";
+  hp.frequency.value = 2500;
+  clickGain.gain.setValueAtTime(0.5, now);
+  clickGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.025);
+  click.connect(hp).connect(clickGain).connect(sfx.destination);
+  click.start(now);
+
+  // the thunk: two quick pitch drops
+  [["square", 220, 70, 0, 0.09, 0.3], ["triangle", 140, 60, 0.005, 0.12, 0.4]].forEach(([type, f0, f1, start, len, vol]) => {
+    const t = now + start;
     const osc = sfx.createOscillator();
     const gain = sfx.createGain();
-    osc.type = "square";
-    osc.frequency.value = freq;
-    gain.gain.setValueAtTime(0.18, t);
+    osc.type = type;
+    osc.frequency.setValueAtTime(f0, t);
+    osc.frequency.exponentialRampToValueAtTime(f1, t + len);
+    gain.gain.setValueAtTime(vol, t);
     gain.gain.exponentialRampToValueAtTime(0.0001, t + len);
     osc.connect(gain).connect(sfx.destination);
     osc.start(t);
@@ -58,7 +77,7 @@ function coinSound() {
 }
 
 grid.addEventListener("click", (e) => {
-  if (e.target.closest(".play, .screen")) coinSound();
+  if (e.target.closest(".play, .screen")) clickSound();
 });
 
 function renderLibrary() {
