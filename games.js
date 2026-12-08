@@ -13,7 +13,7 @@ const GAMES = [
     id: "top-of-the-dome",
     title: "Top of the Dome",
     url: "https://top-of-the-dome.vercel.app",
-    description: "Get your head in the game.",
+    description: "Identify the word on your forehead using clues from your teammates.",
     thumb: "thumbnails/top-of-the-dome.webp",
     marquee: ["#ff2e97", "#ffffff"],
   },
