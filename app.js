@@ -79,23 +79,35 @@ const BOOT_LINES = [
 ];
 
 function runBoot() {
+  document.body.classList.add("booting"); // black screen behind the boot animation
   boot.hidden = false;
   const log = document.getElementById("boot-log");
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduceMotion) {
     log.textContent = BOOT_LINES.join("\n");
   } else {
-    BOOT_LINES.forEach((line, i) => setTimeout(() => (log.textContent += line + "\n"), 250 * (i + 1)));
+    BOOT_LINES.forEach((line, i) => setTimeout(() => (log.textContent += line + "\n"), 800 + 250 * i));
   }
   document.getElementById("boot-start").focus();
 }
 
+let booting = false;
 function finishBoot(withSound) {
+  if (booting) return;
+  booting = true;
   sessionStorage.setItem("pdo-booted", "1");
   musicToggle.hidden = false;
   setMusic(withSound);
-  boot.classList.add("boot-out");
-  setTimeout(() => (boot.hidden = true), 500);
+  const fast = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // glitchy flicker, then the screen switches off, then the library flickers on
+  boot.classList.add("boot-glitch");
+  setTimeout(() => boot.classList.add("boot-out"), fast ? 0 : 700);
+  setTimeout(() => {
+    boot.hidden = true;
+    document.body.classList.remove("booting");
+    library.classList.add("flicker-in");
+    library.addEventListener("animationend", () => library.classList.remove("flicker-in"), { once: true });
+  }, fast ? 0 : 1200);
 }
 
 document.getElementById("boot-start").addEventListener("click", () => finishBoot(true));
