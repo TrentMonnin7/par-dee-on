@@ -31,7 +31,8 @@ const GAMES = [
     id: "backwords",
     title: "Backwords",
     url: "https://backwords-nine.vercel.app",
-    description: "Add a one-line description here.",
+    description:
+      "Say a secret word, hear it backward, then copy the backward sound. Your team plays your copy in reverse and guesses the word.",
     thumb: "thumbnails/backwords.webp",
     marquee: ["#00f0ff", "#15112a"],
   },
