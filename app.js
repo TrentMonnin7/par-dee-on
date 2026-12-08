@@ -5,47 +5,42 @@ const frame = document.getElementById("frame");
 const playerTitle = document.getElementById("player-title");
 const newTab = document.getElementById("newtab");
 
+const NUMBER_WORDS = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
+
 function el(tag, props = {}, children = []) {
   const node = Object.assign(document.createElement(tag), props);
   node.append(...children);
   return node;
 }
 
-function renderLibrary() {
-  grid.replaceChildren(
-    ...GAMES.map((game) => {
-      const [c1, c2] = game.colors || ["#444", "#222"];
-      const art = el("div", { className: "art" });
-      if (game.thumb) {
-        const img = el("img", { src: game.thumb, alt: "" });
-        if (game.thumbFit === "contain") {
-          // Show the whole image; the space around it is filled with `colors`.
-          img.className = "contain";
-          art.style.background = `linear-gradient(180deg, ${c1}, ${c2})`;
-        }
-        art.append(img);
-      } else {
-        art.style.background = `linear-gradient(135deg, ${c1}, ${c2})`;
-        art.append(el("span", { className: "emoji", textContent: game.emoji || "🎮" }));
-      }
+function cabinet(game) {
+  const [marqueeBg, marqueeText] = game.marquee || ["#ff2e97", "#ffffff"];
+  const external = game.embed === false ? { target: "_blank", rel: "noopener" } : {};
+  const playHref = game.embed === false ? game.url : `#/play/${game.id}`;
 
-      const playHref = game.embed === false ? game.url : `#/play/${game.id}`;
-      const external = game.embed === false ? { target: "_blank", rel: "noopener" } : {};
-      const play = el("a", { className: "btn primary", href: playHref, textContent: "▶ Play", ...external });
+  const title = el("h3", { className: "marquee", textContent: game.title.toUpperCase() });
+  title.style.background = marqueeBg;
+  title.style.color = marqueeText;
 
-      return el("article", { className: "card" }, [
-        el("a", { href: playHref, className: "art-link", ariaLabel: `Play ${game.title}`, ...external }, [art]),
-        el("div", { className: "card-body" }, [
-          el("h2", { textContent: game.title }),
-          el("p", { textContent: game.description || "" }),
-          el("div", { className: "actions" }, [
-            play,
-            el("a", { className: "btn", href: game.url, target: "_blank", rel: "noopener", textContent: "New tab ↗" }),
-          ]),
-        ]),
-      ]);
-    })
+  const screen = el("a", { className: "screen", href: playHref, ariaLabel: `Play ${game.title}`, ...external });
+  screen.append(
+    game.thumb
+      ? el("img", { src: game.thumb, alt: `${game.title} cover art` })
+      : el("span", { className: "no-signal", textContent: "NO SIGNAL" })
   );
+
+  return el("article", { className: "cab" }, [
+    title,
+    el("div", { className: "bezel" }, [screen]),
+    el("p", { className: "blurb", textContent: game.tagline || game.description || "" }),
+    el("a", { className: "play", href: playHref, textContent: "PLAY", ...external }),
+  ]);
+}
+
+function renderLibrary() {
+  grid.replaceChildren(...GAMES.map(cabinet));
+  const word = NUMBER_WORDS[GAMES.length];
+  if (word) document.getElementById("game-count").textContent = `${word} party`;
 }
 
 function showLibrary() {
@@ -56,7 +51,7 @@ function showLibrary() {
 }
 
 function showGame(game) {
-  playerTitle.textContent = game.title;
+  playerTitle.textContent = game.title.toUpperCase();
   newTab.href = game.url;
   if (frame.src !== game.url) frame.src = game.url;
   library.hidden = true;

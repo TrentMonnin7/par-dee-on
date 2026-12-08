@@ -4,7 +4,7 @@ A library of my web games. Each game is deployed separately on Vercel; this site
 
 ## Adding a game
 
-Add an entry to `games.js`. To use a screenshot instead of the emoji card art, put an image in `thumbnails/` and set `thumb`. If a game won't load inside the hub, set `embed: false` and its card opens the game in a new tab.
+Add an entry to `games.js`. Put its cover art in `thumbnails/` and set `thumb` (square or 3:2 images fit the cabinet screen best); without one the screen shows "NO SIGNAL". `marquee` sets the colors of the cabinet's title strip. If a game won't load inside the hub, set `embed: false` and its cabinet opens the game in a new tab.
 
 ## Running it locally
 

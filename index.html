@@ -4,27 +4,50 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Par-Dee-On</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>" />
+  <meta name="description" content="Party games for one screen. Grab your crew and play right in the browser." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <!-- Library view -->
-  <main id="library">
-    <header class="hero">
-      <h1>Par-Dee-On</h1>
-      <p>Pick a game and play.</p>
+  <div id="library">
+    <header class="topbar">
+      <span class="p1">1UP <span>READY</span></span>
+      <a href="#games" class="select">SELECT GAME</a>
+      <span class="p2">2UP <span>READY</span></span>
     </header>
-    <section id="grid" class="grid" aria-label="Games"></section>
-  </main>
+
+    <main>
+      <section class="hero">
+        <h1>PAR-DEE-ON</h1>
+        <p class="lede"><span id="game-count">Party</span> games. One screen. Grab your crew and play right in the browser.</p>
+        <p class="blink coin">INSERT COIN TO CONTINUE</p>
+        <a href="#games" class="press-start">PRESS START</a>
+      </section>
+
+      <section id="games" class="games">
+        <h2>▶ SELECT YOUR GAME ◀</h2>
+        <div id="grid" class="grid"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>GAME OVER? <a href="#games" class="blink">CONTINUE</a></p>
+      <p>PAR-DEE-ON</p>
+    </footer>
+  </div>
 
   <!-- Player view -->
   <div id="player" hidden>
     <nav class="player-bar">
-      <a href="#/" class="btn">← Library</a>
+      <a href="#/" class="bar-btn">◀ EXIT</a>
       <span id="player-title" class="player-title"></span>
       <span class="spacer"></span>
-      <button id="fullscreen" class="btn" type="button">⛶ Fullscreen</button>
-      <a id="newtab" class="btn" target="_blank" rel="noopener">Open in new tab ↗</a>
+      <button id="fullscreen" class="bar-btn" type="button">FULLSCREEN</button>
+      <a id="newtab" class="bar-btn" target="_blank" rel="noopener">NEW TAB ↗</a>
     </nav>
     <iframe id="frame" title="Game" allow="fullscreen; autoplay; gamepad; clipboard-write" allowfullscreen></iframe>
   </div>
