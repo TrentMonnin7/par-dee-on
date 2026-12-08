@@ -12,6 +12,19 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Boot screen: the click on PRESS START is what lets the browser play music -->
+  <div id="boot" class="boot" hidden>
+    <div class="boot-inner">
+      <pre id="boot-log" class="boot-log" aria-hidden="true"></pre>
+      <p class="boot-title">PAR-DEE-ON</p>
+      <button id="boot-start" class="press-start" type="button">PRESS START</button>
+      <button id="boot-silent" class="boot-silent" type="button">ENTER WITHOUT SOUND</button>
+    </div>
+  </div>
+
+  <audio id="music" src="audio/system-initialization.mp3" preload="metadata" loop></audio>
+  <button id="music-toggle" class="music-toggle" type="button" aria-pressed="false" hidden>♪ MUSIC: OFF</button>
+
   <!-- Library view -->
   <div id="library">
     <header class="topbar">

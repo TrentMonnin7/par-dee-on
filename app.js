@@ -43,11 +43,71 @@ function renderLibrary() {
   if (word) document.getElementById("game-count").textContent = `${word} party`;
 }
 
+// ---- Music ----
+// Browsers only allow sound after the visitor clicks something, so the music
+// starts from the boot screen's PRESS START button (or the music toggle).
+const music = document.getElementById("music");
+const musicToggle = document.getElementById("music-toggle");
+music.volume = 0.6;
+let musicOn = localStorage.getItem("pdo-music") !== "off";
+
+function setMusic(on, remember = true) {
+  musicOn = on;
+  if (remember) localStorage.setItem("pdo-music", on ? "on" : "off");
+  musicToggle.textContent = on ? "♪ MUSIC: ON" : "♪ MUSIC: OFF";
+  musicToggle.setAttribute("aria-pressed", String(on));
+  syncMusic();
+}
+
+function syncMusic() {
+  const shouldPlay = musicOn && player.hidden;
+  if (shouldPlay && music.paused) music.play().catch(() => {});
+  if (!shouldPlay && !music.paused) music.pause();
+}
+
+musicToggle.addEventListener("click", () => setMusic(!musicOn));
+
+// ---- Boot screen ----
+const boot = document.getElementById("boot");
+const BOOT_LINES = [
+  "PAR-DEE-ON BIOS V1.0",
+  "CHECKING MEMORY........ OK",
+  "WARMING UP CRT......... OK",
+  `LOADING GAMES.......... ${GAMES.length} FOUND`,
+  "",
+  "SYSTEM READY",
+];
+
+function runBoot() {
+  boot.hidden = false;
+  const log = document.getElementById("boot-log");
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion) {
+    log.textContent = BOOT_LINES.join("\n");
+  } else {
+    BOOT_LINES.forEach((line, i) => setTimeout(() => (log.textContent += line + "\n"), 250 * (i + 1)));
+  }
+  document.getElementById("boot-start").focus();
+}
+
+function finishBoot(withSound) {
+  sessionStorage.setItem("pdo-booted", "1");
+  musicToggle.hidden = false;
+  setMusic(withSound);
+  boot.classList.add("boot-out");
+  setTimeout(() => (boot.hidden = true), 500);
+}
+
+document.getElementById("boot-start").addEventListener("click", () => finishBoot(true));
+document.getElementById("boot-silent").addEventListener("click", () => finishBoot(false));
+
+// ---- Views ----
 function showLibrary() {
   frame.src = "about:blank"; // stops the game (and its audio)
   player.hidden = true;
   library.hidden = false;
   document.title = "Par-Dee-On";
+  syncMusic();
 }
 
 function showGame(game) {
@@ -57,6 +117,7 @@ function showGame(game) {
   library.hidden = true;
   player.hidden = false;
   document.title = `${game.title} · Par-Dee-On`;
+  syncMusic(); // pause the music while a game is on
   frame.focus();
 }
 
@@ -73,3 +134,21 @@ document.getElementById("fullscreen").addEventListener("click", () => {
 renderLibrary();
 window.addEventListener("hashchange", route);
 route();
+
+// Boot once per browser session, and not when opening a game link directly.
+if (sessionStorage.getItem("pdo-booted") || location.hash.startsWith("#/play/")) {
+  musicToggle.hidden = false;
+  const wanted = musicOn;
+  setMusic(false, false); // can't autoplay without a click
+  if (wanted) {
+    // They had music on: resume it on their first click anywhere (except the toggle).
+    const resume = (e) => {
+      if (e.target.closest("#music-toggle")) return;
+      document.removeEventListener("pointerdown", resume);
+      setMusic(true);
+    };
+    document.addEventListener("pointerdown", resume);
+  }
+} else {
+  runBoot();
+}

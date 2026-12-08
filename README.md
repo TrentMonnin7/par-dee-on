@@ -17,3 +17,7 @@ npx serve .
 ## Deploying
 
 Import this repo in Vercel (Add New → Project). There are no settings to change.
+
+## Music
+
+`audio/system-initialization.mp3` plays after the visitor presses START on the boot screen (browsers block sound until a click). It pauses while a game is open, and the ♪ MUSIC button in the corner turns it on or off; the choice is remembered. The boot screen shows once per browser session.
