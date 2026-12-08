@@ -9,8 +9,8 @@
 //   embed       false if the game won't run inside the hub (opens in a new tab instead)
 const GAMES = [
   {
-    id: "op-of-the-dome",
-    title: "Op of the Dome",
+    id: "top-of-the-dome",
+    title: "Top of the Dome",
     url: "https://op-of-the-dome.vercel.app",
     description: "Add a one-line description here.",
     colors: ["#ff6b6b", "#7b2ff7"],
