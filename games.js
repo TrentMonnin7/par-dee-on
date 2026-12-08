@@ -32,4 +32,12 @@ const GAMES = [
     colors: ["#00c6ff", "#0052d4"],
     emoji: "🔤",
   },
+  {
+    id: "taboo",
+    title: "Taboo",
+    url: "https://taboo-alpha.vercel.app",
+    description: "Add a one-line description here.",
+    colors: ["#ff9a3c", "#d7263d"],
+    emoji: "🤐",
+  },
 ];
