@@ -43,8 +43,9 @@ body {
   display: grid;
   place-items: center;
   overflow: hidden;
+  position: relative;
 }
-.art img { width: 100%; height: 100%; object-fit: cover; }
+.art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .art .emoji { font-size: 4.5rem; filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.3)); }
 
 .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }

@@ -22,6 +22,7 @@ const GAMES = [
     title: "Monkey Madness",
     url: "https://monkey-madness-gamma.vercel.app",
     description: "Add a one-line description here.",
+    thumb: "thumbnails/monkey-madness.webp",
     colors: ["#f9d423", "#2ecc71"],
     emoji: "🐒",
   },
