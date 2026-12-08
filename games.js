@@ -24,4 +24,12 @@ const GAMES = [
     colors: ["#f9d423", "#2ecc71"],
     emoji: "🐒",
   },
+  {
+    id: "backwords",
+    title: "Backwords",
+    url: "https://backwords-nine.vercel.app",
+    description: "Add a one-line description here.",
+    colors: ["#00c6ff", "#0052d4"],
+    emoji: "🔤",
+  },
 ];
