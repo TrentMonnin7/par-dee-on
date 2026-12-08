@@ -228,6 +228,9 @@ a:hover { color: #fff; }
 .boot.boot-out { animation: crt-off 0.5s ease-in forwards; }
 .flicker-in { animation: flicker-in 0.6s steps(1) both; }
 body.booting #library { visibility: hidden; }
+.tv-glitch { animation: glitch 0.6s steps(1) both; }
+.tv-off { animation: crt-off 0.45s ease-in forwards; }
+#player.tv-on { animation: crt-on 0.9s ease-out both; }
 
 @keyframes crt-on {
   0%   { transform: scale(0.6, 0.004); background-color: #fff; filter: brightness(6); opacity: 1; }
@@ -279,8 +282,9 @@ body.booting #library { visibility: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .boot, .boot-inner, .boot::after, .boot.boot-glitch, .flicker-in { animation: none; }
+  .boot, .boot-inner, .boot::after, .boot.boot-glitch, .flicker-in, .tv-glitch, .tv-off, #player.tv-on { animation: none; }
   .boot.boot-out { animation: none; opacity: 0; }
+  .loading-bar span { animation: none; width: 100%; }
 }
 
 /* Music toggle */
@@ -326,7 +330,49 @@ body:has(#player:not([hidden])) .music-toggle { display: none; }
 .bar-btn:hover { border-color: var(--yellow); color: var(--yellow); }
 .player-title { font-family: var(--pixel); font-size: 12px; color: var(--yellow); margin-left: 8px; }
 .spacer { flex: 1; }
+#player { background: var(--bg); }
+.stage { position: relative; flex: 1; display: flex; }
 #frame { flex: 1; width: 100%; border: 0; background: #000; }
+
+/* Game loading screen */
+.loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px;
+  text-align: center;
+  background-color: var(--bg);
+  background-image: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 3px);
+}
+.loading-title {
+  margin: 0;
+  font-family: var(--pixel);
+  font-size: clamp(14px, 3vw, 24px);
+  line-height: 1.5;
+  color: var(--yellow);
+  text-shadow: 0.12em 0.12em 0 var(--pink);
+}
+.loading-bar {
+  width: min(360px, 80%);
+  height: 24px;
+  padding: 4px;
+  border: 3px solid var(--panel-edge);
+  border-radius: 4px;
+}
+.loading-bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  /* chunky segmented fill */
+  background: repeating-linear-gradient(90deg, #7cff4f 0 14px, transparent 14px 18px);
+  animation: load 1.6s steps(20) forwards;
+}
+@keyframes load { to { width: 100%; } }
+.loading-wait { margin: 0; font-family: var(--pixel); font-size: 12px; color: var(--cyan); }
 
 @media (max-width: 600px) {
   #fullscreen, .player-title { display: none; }

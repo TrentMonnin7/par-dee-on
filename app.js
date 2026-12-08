@@ -105,8 +105,7 @@ function finishBoot(withSound) {
   setTimeout(() => {
     boot.hidden = true;
     document.body.classList.remove("booting");
-    library.classList.add("flicker-in");
-    library.addEventListener("animationend", () => library.classList.remove("flicker-in"), { once: true });
+    playEffect(library, "flicker-in");
   }, fast ? 0 : 1200);
 }
 
@@ -114,6 +113,23 @@ document.getElementById("boot-start").addEventListener("click", () => finishBoot
 document.getElementById("boot-silent").addEventListener("click", () => finishBoot(false));
 
 // ---- Views ----
+const loading = document.getElementById("loading");
+const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+let transition = 0; // bumps on every navigation so stale timers do nothing
+let libraryScroll = 0; // where they were on the library before opening a game
+
+function later(ms, fn) {
+  const id = transition;
+  setTimeout(() => id === transition && fn(), reduceMotion() ? 0 : ms);
+}
+
+function playEffect(node, cls) {
+  node.classList.remove(cls);
+  void node.offsetWidth; // restart the animation if it was already applied
+  node.classList.add(cls);
+  node.addEventListener("animationend", () => node.classList.remove(cls), { once: true });
+}
+
 function showLibrary() {
   frame.src = "about:blank"; // stops the game (and its audio)
   player.hidden = true;
@@ -125,18 +141,59 @@ function showLibrary() {
 function showGame(game) {
   playerTitle.textContent = game.title.toUpperCase();
   newTab.href = game.url;
-  if (frame.src !== game.url) frame.src = game.url;
   library.hidden = true;
   player.hidden = false;
   document.title = `${game.title} · Par-Dee-On`;
   syncMusic(); // pause the music while a game is on
+
+  // Loading screen until the game has loaded (and at least long enough to read it)
+  document.getElementById("loading-title").textContent = `LOADING ${game.title.toUpperCase()}`;
+  loading.hidden = false;
+  let loaded = false;
+  let minTimePassed = false;
+  const done = () => loaded && minTimePassed && (loading.hidden = true);
+  frame.addEventListener("load", () => { loaded = true; done(); }, { once: true });
+  later(1600, () => { minTimePassed = true; done(); });
+  later(8000, () => (loading.hidden = true)); // never get stuck on it
+  frame.src = game.url;
+
+  playEffect(player, "tv-on");
   frame.focus();
 }
 
+let firstRoute = true;
 function route() {
+  transition++;
   const match = location.hash.match(/^#\/play\/(.+)$/);
   const game = match && GAMES.find((g) => g.id === match[1]);
-  game ? showGame(game) : showLibrary();
+  const fromLibrary = !library.hidden && !firstRoute; // no effect when opening a game link directly
+  firstRoute = false;
+
+  if (game && fromLibrary) {
+    libraryScroll = scrollY;
+    // glitch the library, switch it off, then power on the game
+    library.style.transformOrigin = `50% ${scrollY + innerHeight / 2}px`;
+    library.classList.add("tv-glitch");
+    later(600, () => library.classList.replace("tv-glitch", "tv-off"));
+    later(1050, () => {
+      library.classList.remove("tv-glitch", "tv-off");
+      showGame(game);
+    });
+  } else if (game) {
+    showGame(game);
+  } else if (!player.hidden) {
+    // leaving a game: switch the game off, then flicker the library on
+    player.classList.add("tv-off");
+    later(450, () => {
+      player.classList.remove("tv-off");
+      showLibrary();
+      scrollTo({ top: libraryScroll, behavior: "instant" });
+      playEffect(library, "flicker-in");
+    });
+  } else {
+    library.classList.remove("tv-glitch", "tv-off");
+    showLibrary();
+  }
 }
 
 document.getElementById("fullscreen").addEventListener("click", () => {
