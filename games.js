@@ -1,0 +1,27 @@
+// The game library. To add a game, add one entry to this list.
+//   id          short name used in the page address (#/play/<id>)
+//   title       name shown on the card
+//   url         where the game is hosted
+//   description one line shown on the card
+//   thumb       optional path to a screenshot, e.g. "thumbnails/monkey-madness.png"
+//   colors      two colors for the card art when there is no thumbnail
+//   emoji       shown on the card art when there is no thumbnail
+//   embed       false if the game won't run inside the hub (opens in a new tab instead)
+const GAMES = [
+  {
+    id: "op-of-the-dome",
+    title: "Op of the Dome",
+    url: "https://op-of-the-dome.vercel.app",
+    description: "Add a one-line description here.",
+    colors: ["#ff6b6b", "#7b2ff7"],
+    emoji: "🏟️",
+  },
+  {
+    id: "monkey-madness",
+    title: "Monkey Madness",
+    url: "https://monkey-madness-gamma.vercel.app",
+    description: "Add a one-line description here.",
+    colors: ["#f9d423", "#2ecc71"],
+    emoji: "🐒",
+  },
+];
