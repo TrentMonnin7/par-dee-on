@@ -17,7 +17,13 @@ function renderLibrary() {
       const [c1, c2] = game.colors || ["#444", "#222"];
       const art = el("div", { className: "art" });
       if (game.thumb) {
-        art.append(el("img", { src: game.thumb, alt: "" }));
+        const img = el("img", { src: game.thumb, alt: "" });
+        if (game.thumbFit === "contain") {
+          // Show the whole image; the space around it is filled with `colors`.
+          img.className = "contain";
+          art.style.background = `linear-gradient(180deg, ${c1}, ${c2})`;
+        }
+        art.append(img);
       } else {
         art.style.background = `linear-gradient(135deg, ${c1}, ${c2})`;
         art.append(el("span", { className: "emoji", textContent: game.emoji || "🎮" }));

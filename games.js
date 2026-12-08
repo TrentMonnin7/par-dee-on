@@ -4,6 +4,8 @@
 //   url         where the game is hosted
 //   description one line shown on the card
 //   thumb       optional path to a screenshot, e.g. "thumbnails/monkey-madness.png"
+//   thumbFit    "contain" shows the whole thumbnail (good for very wide images);
+//               the space around it is filled with `colors`. Default crops to fill.
 //   colors      two colors for the card art when there is no thumbnail
 //   emoji       shown on the card art when there is no thumbnail
 //   embed       false if the game won't run inside the hub (opens in a new tab instead)
@@ -32,7 +34,9 @@ const GAMES = [
     title: "Backwords",
     url: "https://backwords-nine.vercel.app",
     description: "Add a one-line description here.",
-    colors: ["#00c6ff", "#0052d4"],
+    thumb: "thumbnails/backwords.png",
+    thumbFit: "contain",
+    colors: ["#250c32", "#191734"],
     emoji: "🔤",
   },
   {
