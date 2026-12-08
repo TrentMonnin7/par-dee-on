@@ -39,7 +39,7 @@ body {
 
 .art-link { display: block; text-decoration: none; }
 .art {
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 3 / 2;
   display: grid;
   place-items: center;
   overflow: hidden;
