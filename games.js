@@ -11,7 +11,7 @@ const GAMES = [
   {
     id: "top-of-the-dome",
     title: "Top of the Dome",
-    url: "https://op-of-the-dome.vercel.app",
+    url: "https://top-of-the-dome.vercel.app",
     description: "Add a one-line description here.",
     colors: ["#ff6b6b", "#7b2ff7"],
     emoji: "🏟️",
