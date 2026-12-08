@@ -21,7 +21,8 @@ const GAMES = [
     id: "monkey-madness",
     title: "Monkey Madness",
     url: "https://monkey-madness-gamma.vercel.app",
-    description: "Add a one-line description here.",
+    description:
+      "A party word-guessing game for two teams. The Apex gets their team to guess the word or phrase on the card using only one-syllable words. Use a longer word and the other team's Bonker hits BONK!",
     thumb: "thumbnails/monkey-madness.webp",
     colors: ["#f9d423", "#2ecc71"],
     emoji: "🐒",
