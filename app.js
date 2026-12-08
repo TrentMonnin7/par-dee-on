@@ -37,6 +37,30 @@ function cabinet(game) {
   ]);
 }
 
+// ---- PLAY button sound: the classic two-note coin chime ----
+let sfx;
+function coinSound() {
+  if (localStorage.getItem("pdo-music") === "off") return; // they chose no sound
+  sfx ||= new (window.AudioContext || window.webkitAudioContext)();
+  if (sfx.state === "suspended") sfx.resume();
+  [[988, 0, 0.08], [1319, 0.08, 0.4]].forEach(([freq, start, len]) => {
+    const t = sfx.currentTime + start;
+    const osc = sfx.createOscillator();
+    const gain = sfx.createGain();
+    osc.type = "square";
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.18, t);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    osc.connect(gain).connect(sfx.destination);
+    osc.start(t);
+    osc.stop(t + len + 0.02);
+  });
+}
+
+grid.addEventListener("click", (e) => {
+  if (e.target.closest(".play, .screen")) coinSound();
+});
+
 function renderLibrary() {
   grid.replaceChildren(...GAMES.map(cabinet));
   const word = NUMBER_WORDS[GAMES.length];
