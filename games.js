@@ -4,6 +4,7 @@
 //   url         where the game is hosted
 //   description what the game is about
 //   players     how many can play, e.g. "2-10"
+//   equipment   what you need to play, e.g. "Phone Only!"
 //   tagline     optional short version shown on the cabinet (falls back to description)
 //   rules       the steps shown when the cabinet is tapped open ("HOW TO PLAY")
 //   thumb       optional cover art, e.g. "thumbnails/monkey-madness.webp"
@@ -16,6 +17,7 @@ const GAMES = [
     title: "Top of the Dome",
     url: "https://top-of-the-dome.vercel.app",
     players: "2-10",
+    equipment: "Phone Only!",
     description: "Identify the word on your forehead using clues from your teammates.",
     thumb: "thumbnails/top-of-the-dome.webp",
     rules: [
@@ -32,6 +34,7 @@ const GAMES = [
     title: "Monkey Madness",
     url: "https://monkey-madness-gamma.vercel.app",
     players: "4-10",
+    equipment: "Phone Only!",
     description:
       "A party word-guessing game for two teams. The Apex gets their team to guess the word or phrase on the card using only one-syllable words. Use a longer word and the other team's Bonker hits BONK!",
     tagline: "Two teams. One-syllable words only. Slip up and get BONKed!",
@@ -51,6 +54,7 @@ const GAMES = [
     title: "Backwords",
     url: "https://backwords-nine.vercel.app",
     players: "1-8",
+    equipment: "Noise Cancelling Headphones (Nice to have)",
     description:
       "Say a secret word, hear it backward, then copy the backward sound. Your team plays your copy in reverse and guesses the word.",
     thumb: "thumbnails/backwords.webp",
@@ -69,6 +73,7 @@ const GAMES = [
     title: "Taboo",
     url: "https://taboo-alpha.vercel.app",
     players: "4-10",
+    equipment: "Phone Only!",
     description:
       "A fast-paced party game for two teams. Get your team to guess the word without saying it or any of the five taboo words.",
     rules: [

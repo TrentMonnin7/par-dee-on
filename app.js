@@ -48,10 +48,14 @@ function cabinet(game) {
   const cab = el("article", { className: "cab" }, [
     title,
     el("div", { className: "bezel" }, [screen]),
-    game.players ? el("p", { className: "players", textContent: `${game.players.replace("-", "–")} PLAYERS` }) : "",
+    el("div", { className: "badges" }, [
+      game.players ? el("p", { className: "badge players", textContent: `${game.players.replace("-", "–")} PLAYERS` }) : "",
+      game.equipment ? el("p", { className: "badge gear", textContent: game.equipment.toUpperCase() }) : "",
+    ]),
     blurb,
     toggle,
     rules,
+    el("div", { className: "spacer-v" }), // pins PLAY to the bottom so cabinets line up
     el("a", { className: "play", href: playHref, textContent: "PLAY", ...external }),
   ]);
 
