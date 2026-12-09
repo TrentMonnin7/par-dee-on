@@ -69,20 +69,21 @@ const GAMES = [
     marquee: ["#00f0ff", "#15112a"],
   },
   {
-    id: "taboo",
-    title: "Taboo",
+    id: "outlawed",
+    title: "Outlawed",
     url: "https://taboo-alpha.vercel.app",
     players: "4-10",
     equipment: "Phone Only!",
     description:
-      "A fast-paced party game for two teams. Get your team to guess the word without saying it or any of the five taboo words.",
+      "A fast-paced party game for two teams. Get your team to guess the word without saying it or any of the five forbidden words.",
     rules: [
       "Split into two teams, set the round length and rules, and pick your decks.",
       "On your turn, pass the device to your team's Clue Giver and tap I'm Ready! to start the timer.",
-      "Describe the word on the card without saying it or any of the five taboo words below it.",
-      "Tap ✓ when your team guesses it (+1), T if a taboo word slips out (penalty), or ↷ to skip (limited free skips).",
+      "Describe the word on the card without saying it or any of the five forbidden words below it.",
+      "Tap ✓ when your team guesses it (+1), T if a forbidden word slips out (penalty), or ↷ to skip (limited free skips).",
       "When time runs out, the device passes to the other team. Highest score after the last round wins.",
     ],
-    marquee: ["#7cff4f", "#15112a"],
+    thumb: "thumbnails/outlawed.webp",
+    marquee: ["#ff8a1f", "#15112a"],
   },
 ];
