@@ -141,12 +141,17 @@ function setMusic(on, remember = true) {
 }
 
 function syncMusic() {
-  const shouldPlay = musicOn && player.hidden;
+  // only while the library is on screen: not during a game, and not when the
+  // phone sleeps, the tab is hidden or they switch to another app
+  const shouldPlay = musicOn && player.hidden && document.visibilityState === "visible";
   if (shouldPlay && music.paused) music.play().catch(() => {});
   if (!shouldPlay && !music.paused) music.pause();
 }
 
 musicToggle.addEventListener("click", () => setMusic(!musicOn));
+document.addEventListener("visibilitychange", syncMusic);
+window.addEventListener("pagehide", () => music.pause());
+window.addEventListener("pageshow", syncMusic);
 
 // ---- Boot screen ----
 const boot = document.getElementById("boot");
