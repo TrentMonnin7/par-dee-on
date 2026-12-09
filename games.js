@@ -8,8 +8,7 @@
 //   tagline     optional short version shown on the cabinet (falls back to description)
 //   rules       the steps shown when the cabinet is tapped open ("HOW TO PLAY")
 //   thumb       optional cover art, e.g. "thumbnails/monkey-madness.webp"
-//               (without one, the cabinet screen shows "NO SIGNAL")
-//   marquee     [background, text] colors of the cabinet's title strip
+//               (without one, the cabinet screen shows the game's name)
 //   embed       false if the game won't run inside the hub (opens in a new tab instead)
 const GAMES = [
   {
@@ -27,7 +26,6 @@ const GAMES = [
       "Get as many as you can before time runs out.",
       "No motion sensor? Tap buttons show up instead.",
     ],
-    marquee: ["#ff2e97", "#ffffff"],
   },
   {
     id: "monkey-madness",
@@ -47,7 +45,6 @@ const GAMES = [
       "The Bonker hits BONK! the moment the Apex uses a word of two or more syllables. Skipping costs the same penalty.",
       "Highest score after the last turn wins.",
     ],
-    marquee: ["#ffe600", "#15112a"],
   },
   {
     id: "backwords",
@@ -66,7 +63,6 @@ const GAMES = [
       "Basic scoring: 3 points for a guess after one listen, 2 after replays. Timed and Advanced scoring are in the settings.",
       "Playing alone? Try Solo practice mode.",
     ],
-    marquee: ["#00f0ff", "#15112a"],
   },
   {
     id: "outlawed",
@@ -84,7 +80,6 @@ const GAMES = [
       "When time runs out, the device passes to the other team. Highest score after the last round wins.",
     ],
     thumb: "thumbnails/outlawed.webp",
-    marquee: ["#ff8a1f", "#15112a"],
   },
   {
     id: "bubble-trouble",
@@ -105,6 +100,5 @@ const GAMES = [
       "Superpowers and Silencer strikes can pop up between phrases. Ties go to a Final Showdown.",
     ],
     thumb: "thumbnails/bubble-trouble.webp",
-    marquee: ["#3d7bff", "#ffffff"],
   },
 ];

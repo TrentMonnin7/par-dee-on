@@ -14,19 +14,17 @@ function el(tag, props = {}, children = []) {
 }
 
 function cabinet(game) {
-  const [marqueeBg, marqueeText] = game.marquee || ["#ff2e97", "#ffffff"];
   const external = game.embed === false ? { target: "_blank", rel: "noopener" } : {};
   const playHref = game.embed === false ? game.url : `#/play/${game.id}`;
 
-  const title = el("h3", { className: "marquee", textContent: game.title.toUpperCase() });
-  title.style.background = marqueeBg;
-  title.style.color = marqueeText;
+  // the cover art shows the name, so the title is for screen readers only
+  const title = el("h3", { className: "sr-only", textContent: game.title });
 
   const screen = el("a", { className: "screen", href: playHref, ariaLabel: `Play ${game.title}`, ...external });
   screen.append(
     game.thumb
       ? el("img", { src: game.thumb, alt: `${game.title} cover art` })
-      : el("span", { className: "no-signal", textContent: "NO SIGNAL" })
+      : el("span", { className: "no-art", textContent: game.title.toUpperCase() })
   );
 
   const short = game.tagline || game.description || "";
