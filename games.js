@@ -86,4 +86,24 @@ const GAMES = [
     thumb: "thumbnails/outlawed.webp",
     marquee: ["#ff8a1f", "#15112a"],
   },
+  {
+    id: "bubble-trouble",
+    title: "Bubble Trouble",
+    url: "https://bubble-trouble-gold.vercel.app",
+    equipment: "Phone Only!",
+    description:
+      "A superhero party game for one shared phone. Read scrambled phrases out loud until the real phrase pops out (KNOW EYE DEER = NO IDEA), while The Silencer tries to sabotage you.",
+    tagline: "Crack the phrase. Save the day.",
+    rules: [
+      "Split into two Hero Leagues. Each turn, one player is the Lead Hero and holds the phone.",
+      "The Lead Hero reads the scrambled phrase out loud. Again. And again.",
+      "The rest of the team, the Sidekicks, shout guesses until the real phrase pops out.",
+      "Tap POW! when you crack it (1 Hero Point), OOPS! for a wrong guess, or RETREAT! to skip.",
+      "Classic Missions: 3 phrases in 90 seconds, with a speed bonus for cracking all 3. The rival league can steal the ones you missed. First to 30.",
+      "Rapid Fire: crack as many as you can in 60 seconds. First to 50.",
+      "Superpowers and Silencer strikes can pop up between phrases. Ties go to a Final Showdown.",
+    ],
+    thumb: "thumbnails/bubble-trouble.jpg",
+    marquee: ["#3d7bff", "#ffffff"],
+  },
 ];
