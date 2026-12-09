@@ -32,6 +32,7 @@ function cabinet(game) {
   return el("article", { className: "cab" }, [
     title,
     el("div", { className: "bezel" }, [screen]),
+    game.players ? el("p", { className: "players", textContent: `${game.players.replace("-", "–")} PLAYERS` }) : "",
     el("p", { className: "blurb", textContent: game.tagline || game.description || "" }),
     el("a", { className: "play", href: playHref, textContent: "PLAY", ...external }),
   ]);
