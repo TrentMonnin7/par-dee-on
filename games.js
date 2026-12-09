@@ -90,6 +90,7 @@ const GAMES = [
     id: "bubble-trouble",
     title: "Bubble Trouble",
     url: "https://bubble-trouble-gold.vercel.app",
+    players: "4-10",
     equipment: "Phone Only!",
     description:
       "A superhero party game for one shared phone. Read scrambled phrases out loud until the real phrase pops out (KNOW EYE DEER = NO IDEA), while The Silencer tries to sabotage you.",
@@ -103,7 +104,7 @@ const GAMES = [
       "Rapid Fire: crack as many as you can in 60 seconds. First to 50.",
       "Superpowers and Silencer strikes can pop up between phrases. Ties go to a Final Showdown.",
     ],
-    thumb: "thumbnails/bubble-trouble.jpg",
+    thumb: "thumbnails/bubble-trouble.webp",
     marquee: ["#3d7bff", "#ffffff"],
   },
 ];
