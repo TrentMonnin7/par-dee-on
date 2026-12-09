@@ -76,6 +76,7 @@ const GAMES = [
     equipment: "Phone Only!",
     description:
       "A fast-paced party game for two teams. Get your team to guess the word without saying it or any of the five forbidden words.",
+    tagline: "Get to the Wanted phrase while avoiding Outlawed words.",
     rules: [
       "Split into two teams, set the round length and rules, and pick your decks.",
       "On your turn, pass the device to your team's Clue Giver and tap I'm Ready! to start the timer.",
