@@ -29,13 +29,46 @@ function cabinet(game) {
       : el("span", { className: "no-signal", textContent: "NO SIGNAL" })
   );
 
-  return el("article", { className: "cab" }, [
+  const short = game.tagline || game.description || "";
+  const blurb = el("p", { className: "blurb", textContent: short });
+
+  // Tapping the cabinet opens its rules ("HOW TO PLAY")
+  let rules = "";
+  let toggle = "";
+  if (game.rules?.length) {
+    rules = el("div", { className: "rules", id: `rules-${game.id}`, hidden: true }, [
+      el("h4", { textContent: "HOW TO PLAY" }),
+      el("ol", {}, game.rules.map((rule) => el("li", { textContent: rule }))),
+    ]);
+    toggle = el("button", { className: "rules-toggle", type: "button", textContent: "HOW TO PLAY ▼" });
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", rules.id);
+  }
+
+  const cab = el("article", { className: "cab" }, [
     title,
     el("div", { className: "bezel" }, [screen]),
     game.players ? el("p", { className: "players", textContent: `${game.players.replace("-", "–")} PLAYERS` }) : "",
-    el("p", { className: "blurb", textContent: game.tagline || game.description || "" }),
+    blurb,
+    toggle,
+    rules,
     el("a", { className: "play", href: playHref, textContent: "PLAY", ...external }),
   ]);
+
+  if (rules) {
+    const setOpen = (open) => {
+      cab.classList.toggle("open", open);
+      rules.hidden = !open;
+      blurb.textContent = open ? game.description || short : short;
+      toggle.textContent = open ? "CLOSE RULES ▲" : "HOW TO PLAY ▼";
+      toggle.setAttribute("aria-expanded", String(open));
+    };
+    cab.addEventListener("click", (e) => {
+      if (e.target.closest(".play, .screen")) return; // those start the game
+      setOpen(!cab.classList.contains("open"));
+    });
+  }
+  return cab;
 }
 
 // ---- PLAY button sound: a clicky arcade button (plastic click + low thunk) ----

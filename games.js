@@ -5,6 +5,7 @@
 //   description what the game is about
 //   players     how many can play, e.g. "2-10"
 //   tagline     optional short version shown on the cabinet (falls back to description)
+//   rules       the steps shown when the cabinet is tapped open ("HOW TO PLAY")
 //   thumb       optional cover art, e.g. "thumbnails/monkey-madness.webp"
 //               (without one, the cabinet screen shows "NO SIGNAL")
 //   marquee     [background, text] colors of the cabinet's title strip
@@ -17,6 +18,13 @@ const GAMES = [
     players: "2-10",
     description: "Identify the word on your forehead using clues from your teammates.",
     thumb: "thumbnails/top-of-the-dome.webp",
+    rules: [
+      "Hold the phone on your forehead with the screen facing your friends.",
+      "Your friends describe or act out the word without saying it.",
+      "Tilt the phone down when you get it (CORRECT!). Tilt it up to skip.",
+      "Get as many as you can before time runs out.",
+      "No motion sensor? Tap buttons show up instead.",
+    ],
     marquee: ["#ff2e97", "#ffffff"],
   },
   {
@@ -28,6 +36,14 @@ const GAMES = [
       "A party word-guessing game for two teams. The Apex gets their team to guess the word or phrase on the card using only one-syllable words. Use a longer word and the other team's Bonker hits BONK!",
     tagline: "Two teams. One-syllable words only. Slip up and get BONKed!",
     thumb: "thumbnails/monkey-madness.webp",
+    rules: [
+      "Split into two teams. Each turn, one player is the Apex. Rotate the Apex every turn.",
+      "Only the Apex and one player from the other team (the Bonker) look at the screen.",
+      "The Apex gets their team to say the card's word using only one-syllable words. No gestures, \"sounds like\", spelling, or saying part of the word.",
+      "Each card scores once: +1 for the word or +3 for the phrase.",
+      "The Bonker hits BONK! the moment the Apex uses a word of two or more syllables. Skipping costs the same penalty.",
+      "Highest score after the last turn wins.",
+    ],
     marquee: ["#ffe600", "#15112a"],
   },
   {
@@ -38,6 +54,14 @@ const GAMES = [
     description:
       "Say a secret word, hear it backward, then copy the backward sound. Your team plays your copy in reverse and guesses the word.",
     thumb: "thumbnails/backwords.webp",
+    rules: [
+      "Pick one player to give the clue. Everyone else on the team looks away.",
+      "Reveal the secret word and record yourself saying it the normal way.",
+      "Listen to it played backward, then record yourself copying that backward sound as closely as you can.",
+      "Hand the phone to your team. They play your copy flipped back around and shout out their guesses.",
+      "Basic scoring: 3 points for a guess after one listen, 2 after replays. Timed and Advanced scoring are in the settings.",
+      "Playing alone? Try Solo practice mode.",
+    ],
     marquee: ["#00f0ff", "#15112a"],
   },
   {
@@ -45,7 +69,15 @@ const GAMES = [
     title: "Taboo",
     url: "https://taboo-alpha.vercel.app",
     players: "4-10",
-    description: "Add a one-line description here.",
+    description:
+      "A fast-paced party game for two teams. Get your team to guess the word without saying it or any of the five taboo words.",
+    rules: [
+      "Split into two teams, set the round length and rules, and pick your decks.",
+      "On your turn, pass the device to your team's Clue Giver and tap I'm Ready! to start the timer.",
+      "Describe the word on the card without saying it or any of the five taboo words below it.",
+      "Tap ✓ when your team guesses it (+1), T if a taboo word slips out (penalty), or ↷ to skip (limited free skips).",
+      "When time runs out, the device passes to the other team. Highest score after the last round wins.",
+    ],
     marquee: ["#7cff4f", "#15112a"],
   },
 ];
