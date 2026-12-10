@@ -254,6 +254,7 @@ function showLibrary() {
 function showGame(game) {
   playerTitle.textContent = game.title.toUpperCase();
   newTab.href = game.url;
+  player.classList.toggle("no-bar", game.bar === false);
   library.hidden = true;
   player.hidden = false;
   document.title = `${game.title} · ${appName()}`;
@@ -308,6 +309,13 @@ function route() {
     showLibrary();
   }
 }
+
+// A game shown without the bar asks to leave with postMessage({ type: "par-dee-on:exit" }).
+// Only the game in the player frame can ask.
+window.addEventListener("message", (e) => {
+  if (player.hidden || e.source !== frame.contentWindow) return;
+  if (e.data?.type === "par-dee-on:exit") location.hash = "#/";
+});
 
 document.getElementById("fullscreen").addEventListener("click", () => {
   frame.requestFullscreen?.();

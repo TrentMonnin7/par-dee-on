@@ -10,6 +10,9 @@
 //   thumb       optional cover art, e.g. "thumbnails/monkey-madness.webp"
 //               (without one, the cabinet screen shows the game's name)
 //   embed       false if the game won't run inside the hub (opens in a new tab instead)
+//   bar         false hides the hub's top bar (EXIT, FULLSCREEN, NEW TAB) while the game
+//               is open, so the game fills the screen. The game must then offer its own
+//               way back by sending the hub a message: { type: "par-dee-on:exit" }
 const GAMES = [
   {
     id: "top-of-the-dome",
@@ -19,6 +22,7 @@ const GAMES = [
     equipment: "Phone Only!",
     description: "Identify the word on your forehead using clues from your teammates.",
     thumb: "thumbnails/top-of-the-dome.webp",
+    bar: false,
     rules: [
       "Hold the phone on your forehead with the screen facing your friends.",
       "Your friends describe or act out the word without saying it.",

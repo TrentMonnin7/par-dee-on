@@ -4,7 +4,7 @@ A library of my web games. Each game is deployed separately on Vercel; this site
 
 ## Adding a game
 
-Add an entry to `games.js`. Put its cover art in `thumbnails/` and set `thumb` (square or 3:2 images fit the cabinet screen best); the cabinets have no title strip, so use art that shows the game's name; without art the screen shows the name in pixel text. If a game won't load inside the hub, set `embed: false` and its cabinet opens the game in a new tab.
+Add an entry to `games.js`. Put its cover art in `thumbnails/` and set `thumb` (square or 3:2 images fit the cabinet screen best); the cabinets have no title strip, so use art that shows the game's name; without art the screen shows the name in pixel text. If a game won't load inside the hub, set `embed: false` and its cabinet opens the game in a new tab. To show a game without the hub's top bar (EXIT, FULLSCREEN, NEW TAB), set `bar: false`; the game then needs its own button that leaves by sending the hub `window.parent.postMessage({ type: "par-dee-on:exit" }, "*")`. Top of the Dome does this from its home screen.
 
 ## Running it locally
 
