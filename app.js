@@ -245,6 +245,7 @@ function playEffect(node, cls) {
 
 function showLibrary() {
   frame.src = "about:blank"; // stops the game (and its audio)
+  player.classList.remove("no-bar");
   player.hidden = true;
   library.hidden = false;
   document.title = appName();
@@ -254,6 +255,7 @@ function showLibrary() {
 function showGame(game) {
   playerTitle.textContent = game.title.toUpperCase();
   newTab.href = game.url;
+  player.classList.remove("no-bar");
   library.hidden = true;
   player.hidden = false;
   document.title = `${game.title} · ${appName()}`;
@@ -308,6 +310,15 @@ function route() {
     showLibrary();
   }
 }
+
+// While a round is being played, a game can hide the top bar so it fills the screen:
+// it sends postMessage({ type: "par-dee-on:playing", playing: true }), then
+// playing: false when the round is over to bring the bar back. Only the game in the
+// player frame is listened to.
+window.addEventListener("message", (e) => {
+  if (player.hidden || e.source !== frame.contentWindow) return;
+  if (e.data?.type === "par-dee-on:playing") player.classList.toggle("no-bar", e.data.playing === true);
+});
 
 document.getElementById("fullscreen").addEventListener("click", () => {
   frame.requestFullscreen?.();
