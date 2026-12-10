@@ -73,43 +73,62 @@ function cabinet(game) {
   return cab;
 }
 
-// ---- PLAY button sound: a clicky arcade button (plastic click + low thunk) ----
+// ---- Sound effects (made in the browser, no files) ----
 let sfx;
-function clickSound() {
-  if (localStorage.getItem("pdo-music") === "off") return; // they chose no sound
+const soundOn = () => localStorage.getItem("pdo-music") !== "off"; // off when they chose no sound
+
+function audio() {
   sfx ||= new (window.AudioContext || window.webkitAudioContext)();
   if (sfx.state === "suspended") sfx.resume();
-  const now = sfx.currentTime;
+  return sfx;
+}
+
+// one beep: a wave sliding from f0 to f1 Hz, starting `start` seconds from now
+function tone(type, f0, f1, start, len, vol) {
+  const ctx = audio();
+  const t = ctx.currentTime + start;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(f0, t);
+  if (f1 !== f0) osc.frequency.exponentialRampToValueAtTime(f1, t + len);
+  gain.gain.setValueAtTime(vol, t);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + len);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(t);
+  osc.stop(t + len + 0.02);
+}
+
+// PLAY button: a clicky arcade button (plastic click + low thunk)
+function clickSound() {
+  if (!soundOn()) return;
+  const ctx = audio();
+  const now = ctx.currentTime;
 
   // the click: a tiny burst of high-passed noise
-  const buf = sfx.createBuffer(1, Math.ceil(sfx.sampleRate * 0.025), sfx.sampleRate);
+  const buf = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * 0.025), ctx.sampleRate);
   const data = buf.getChannelData(0);
   for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-  const click = sfx.createBufferSource();
-  const hp = sfx.createBiquadFilter();
-  const clickGain = sfx.createGain();
+  const click = ctx.createBufferSource();
+  const hp = ctx.createBiquadFilter();
+  const clickGain = ctx.createGain();
   click.buffer = buf;
   hp.type = "highpass";
   hp.frequency.value = 2500;
   clickGain.gain.setValueAtTime(0.5, now);
   clickGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.025);
-  click.connect(hp).connect(clickGain).connect(sfx.destination);
+  click.connect(hp).connect(clickGain).connect(ctx.destination);
   click.start(now);
 
   // the thunk: two quick pitch drops
-  [["square", 220, 70, 0, 0.09, 0.3], ["triangle", 140, 60, 0.005, 0.12, 0.4]].forEach(([type, f0, f1, start, len, vol]) => {
-    const t = now + start;
-    const osc = sfx.createOscillator();
-    const gain = sfx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(f0, t);
-    osc.frequency.exponentialRampToValueAtTime(f1, t + len);
-    gain.gain.setValueAtTime(vol, t);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + len);
-    osc.connect(gain).connect(sfx.destination);
-    osc.start(t);
-    osc.stop(t + len + 0.02);
-  });
+  tone("square", 220, 70, 0, 0.09, 0.3);
+  tone("triangle", 140, 60, 0.005, 0.12, 0.4);
+}
+
+// a list of [frequency, delay] notes played as short square-wave blips
+function jingle(notes, len = 0.12, vol = 0.12) {
+  if (!soundOn()) return;
+  notes.forEach(([f, at]) => tone("square", f, f, at, len, vol));
 }
 
 grid.addEventListener("click", (e) => {

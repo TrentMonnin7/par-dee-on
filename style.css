@@ -209,6 +209,139 @@ a:hover { color: #fff; }
 }
 .play:hover { color: var(--panel); transform: translateY(3px); box-shadow: 0 2px 0 #8a7c00; }
 
+/* How many players? + random game */
+.games h2 { margin-bottom: 20px; }
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 16px 28px;
+  margin-bottom: 10px;
+}
+.headcount { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.tool-label { font-family: var(--pixel); font-size: 10px; color: var(--dim); }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.chip, .random-btn {
+  border: 2px solid var(--panel-edge);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--text);
+  font-family: var(--pixel);
+  cursor: pointer;
+}
+.chip { min-width: 34px; height: 34px; padding: 0 6px; font-size: 10px; }
+.chip:hover { border-color: var(--cyan); }
+.chip[aria-pressed="true"] { background: var(--cyan); border-color: var(--cyan); color: var(--panel); }
+.random-btn {
+  padding: 12px 16px;
+  border-color: var(--pink);
+  color: var(--pink);
+  font-size: 11px;
+  box-shadow: 0 4px 0 #7a0a4a;
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.random-btn:hover { color: #fff; transform: translateY(3px); box-shadow: 0 1px 0 #7a0a4a; }
+.fit-note {
+  min-height: 1.6em;
+  margin: 0 0 18px;
+  text-align: center;
+  font-family: var(--pixel);
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--yellow);
+}
+.cab { transition: border-color 0.12s, opacity 0.2s, filter 0.2s; }
+.cab.unfit { order: 1; opacity: 0.35; filter: grayscale(0.85); }
+.cab.unfit:hover { opacity: 0.75; }
+
+/* Overlays: random game + attract mode */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(7 6 13 / 0.88);
+}
+.slot-box {
+  width: min(420px, 100%);
+  padding: 18px 16px 20px;
+  background: var(--panel);
+  border: 4px solid var(--pink);
+  border-radius: 14px;
+  text-align: center;
+}
+.slot-box .bezel { margin: 14px 0; }
+.slot-heading, .slot-name { margin: 0; font-family: var(--pixel); line-height: 1.5; }
+.slot-heading { font-size: 12px; color: var(--pink); }
+.slot-name { min-height: 1.5em; font-size: 13px; color: var(--text); }
+.slot.landed .slot-name { color: var(--yellow); }
+.slot.landed .bezel { border-color: var(--yellow); animation: win 0.5s steps(2) 3; }
+@keyframes win { 50% { border-color: var(--pink); } }
+.slot-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
+.slot-actions .play { flex: 1 1 100%; margin: 0 0 6px; }
+
+.attract {
+  z-index: 9;
+  align-content: center;
+  gap: 20px;
+  background-color: var(--bg);
+  background-image: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 3px);
+  text-align: center;
+  cursor: pointer;
+}
+.attract p { margin: 0; font-family: var(--pixel); line-height: 1.5; }
+.attract-logo {
+  font-size: clamp(22px, 6vw, 48px);
+  color: var(--yellow);
+  text-shadow: 0.06em 0.06em 0 var(--pink), 0.12em 0.12em 0 #00a6b4;
+}
+.attract-bezel { width: min(560px, 86vw); margin: 0; }
+.attract-info { max-width: 560px; font-size: 11px; color: var(--cyan); }
+.attract-coin { font-size: clamp(16px, 4vw, 26px); color: var(--pink); }
+.attract-hint { font-size: 10px; color: var(--dim); }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  top: 18px;
+  z-index: 11;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  margin: 0;
+  padding: 14px 18px;
+  background: var(--panel);
+  border: 3px solid var(--yellow);
+  border-radius: 6px;
+  font-family: var(--pixel);
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--yellow);
+}
+
+/* Secret PHOSPHOR MODE (cheat code): a green monochrome monitor */
+body.phosphor {
+  --bg: #020902;
+  --panel: #071a07;
+  --panel-edge: #1d5c1d;
+  --text: #b8ff9f;
+  --muted: #8fe07a;
+  --dim: #4f9a3f;
+  --pink: #39ff14;
+  --cyan: #7cff4f;
+  --yellow: #d7ff63;
+}
+body.phosphor :is(.hero h1, .boot-title, .attract-logo) { text-shadow: 0 0 12px #39ff14, 0.08em 0.08em 0 #145214; }
+body.phosphor :is(.screen img, #attract-img, #slot-img) { filter: grayscale(1) sepia(1) hue-rotate(55deg) saturate(2.6) brightness(0.95); }
+body.phosphor :is(.press-start, .random-btn) { box-shadow: 0 6px 0 #145214; color: var(--bg); }
+body.phosphor .random-btn { color: var(--pink); }
+body.phosphor .play { box-shadow: 0 5px 0 #4f7a00; }
+body.phosphor { text-shadow: 0 0 6px rgb(57 255 20 / 0.35); }
+
 /* Footer */
 .footer {
   padding: 28px 24px 40px;
@@ -338,6 +471,8 @@ body.booting #library { visibility: hidden; }
   .boot.boot-out { animation: none; opacity: 0; }
   .loading-bar span { animation: none; width: 100%; }
   .rules { animation: none; }
+  .slot.landed .bezel { animation: none; }
+  .cab, .random-btn { transition: none; }
 }
 
 /* Music toggle */

@@ -51,6 +51,14 @@
 
       <section id="games" class="games">
         <h2>▶ SELECT YOUR GAME ◀</h2>
+        <div class="toolbar">
+          <div class="headcount" role="group" aria-labelledby="headcount-label">
+            <span id="headcount-label" class="tool-label">HOW MANY PLAYERS?</span>
+            <div id="headcount" class="chips"></div>
+          </div>
+          <button id="random" class="random-btn" type="button">? RANDOM GAME ?</button>
+        </div>
+        <p id="fit-note" class="fit-note" aria-live="polite"></p>
         <div id="grid" class="grid"></div>
       </section>
     </main>
@@ -60,6 +68,31 @@
       <p>PAR-DEE-ON</p>
     </footer>
   </div>
+
+  <!-- Random game: a slot-machine spin through the covers -->
+  <div id="slot" class="overlay slot" hidden role="dialog" aria-modal="true" aria-labelledby="slot-heading">
+    <div class="slot-box">
+      <p id="slot-heading" class="slot-heading">RANDOM SELECT</p>
+      <div class="bezel"><div class="screen"><img id="slot-img" alt="" /></div></div>
+      <p id="slot-name" class="slot-name" aria-live="polite"></p>
+      <div id="slot-actions" class="slot-actions" hidden>
+        <a id="slot-play" class="play">PLAY</a>
+        <button id="slot-again" class="bar-btn" type="button">SPIN AGAIN</button>
+        <button id="slot-close" class="bar-btn" type="button">CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Attract mode: after a while with no taps, the cabinets take turns on screen -->
+  <div id="attract" class="overlay attract" hidden aria-hidden="true">
+    <p class="attract-logo">PAR-DEE-ON</p>
+    <div class="bezel attract-bezel"><div id="attract-screen" class="screen"><img id="attract-img" alt="" /></div></div>
+    <p id="attract-info" class="attract-info"></p>
+    <p class="blink attract-coin">INSERT COIN</p>
+    <p class="attract-hint">TAP ANYWHERE TO PLAY</p>
+  </div>
+
+  <p id="toast" class="toast" role="status" hidden></p>
 
   <!-- Player view -->
   <div id="player" hidden>
@@ -82,5 +115,6 @@
 
   <script src="games.js"></script>
   <script src="app.js"></script>
+  <script src="arcade.js"></script>
 </body>
 </html>

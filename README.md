@@ -21,3 +21,10 @@ Import this repo in Vercel (Add New → Project). There are no settings to chang
 ## Music
 
 `audio/system-initialization.mp3` plays after the visitor presses START on the boot screen (browsers block sound until a click). It pauses while a game is open, and the ♪ MUSIC button in the corner turns it on or off; the choice is remembered. The boot screen shows once per browser session. Clicking PLAY makes an arcade button click sound (generated in the browser, no file), unless the visitor turned the sound off.
+
+## Arcade extras (`arcade.js`)
+
+- **How many players?** Number buttons above the games. Games that don't fit the group dim and move to the end. The count comes from each game's `players` field (`"2-10"`, `"4+"` or `"3"`).
+- **Random game.** Spins through the covers and lands on one that fits the chosen group size.
+- **Attract mode.** After 45 seconds with no taps, keys or scrolling, the covers take turns on screen with INSERT COIN. Any tap ends it. It won't start while a game's rules are open.
+- **Cheat code.** ↑ ↑ ↓ ↓ ← → ← → B A on a keyboard, or on a phone swipe up, up, down, down, left, right, left, right, then tap twice. It toggles a green PHOSPHOR MODE that's remembered until the code is entered again.
