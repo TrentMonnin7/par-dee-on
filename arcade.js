@@ -222,7 +222,10 @@ function setPhosphor(on, announce) {
   if (player.hidden) document.title = appName();
   pickTrack();
   if (!announce) return;
-  if (on) setMusic(true); // the metal kicks in even if the music was off
+  if (on) {
+    setMusic(true); // the metal kicks in even if the music was off
+    laserShow();
+  }
   else syncMusic(); // back to the ambient song if music is on
   toast(on ? "CHEAT ACCEPTED! WELCOME TO PAR-DION" : "PHOSPHOR MODE OFF");
   jingle(on
@@ -230,6 +233,49 @@ function setPhosphor(on, announce) {
     : [[784, 0], [523, 0.1], [392, 0.2]], 0.1);
   if (!reducedMotion()) playEffect(library, "flicker-in");
 }
+
+// ---- Laser show (Par-Dion mode): strobe, sweeping beams and laser zaps ----
+// The strobe stays under 3 flashes a second (the photosensitivity safety
+// limit) and is skipped, with the beams, when reduce-motion is on.
+const lasers = document.getElementById("lasers");
+const BEAM_COLORS = ["#39ff14", "#ff2e97", "#00f0ff", "#39ff14", "#ffe600", "#ff2e97"];
+let laserTimer;
+
+function zap(at = 0) {
+  if (!soundOn()) return;
+  const f = 1400 + Math.random() * 900;
+  tone("sawtooth", f, 160, at, 0.22, 0.07);
+  tone("square", f * 1.5, 240, at, 0.16, 0.035);
+}
+
+function laserShow() {
+  const SHOW_MS = 3200;
+  for (let i = 0; i < 9; i++) zap(i * 0.33 + Math.random() * 0.05);
+  if (reducedMotion()) return;
+  clearTimeout(laserTimer);
+  lasers.replaceChildren(
+    el("div", { className: "strobe" }),
+    ...BEAM_COLORS.map((color, i) => {
+      const beam = el("div", { className: "beam" });
+      const fromLeft = i % 2 === 0;
+      beam.style.cssText = `--c:${color}; ${fromLeft ? "left" : "right"}:0; bottom:${4 + i * 6}%;
+        --from:${fromLeft ? -70 + i * 4 : 70 - i * 4}deg; --to:${fromLeft ? -8 - i * 3 : 8 + i * 3}deg;
+        animation-delay:${i * 0.12}s; transform-origin:${fromLeft ? "left" : "right"} center;`;
+      if (!fromLeft) beam.classList.add("from-right");
+      return beam;
+    })
+  );
+  lasers.hidden = false;
+  laserTimer = setTimeout(() => {
+    lasers.hidden = true;
+    lasers.replaceChildren();
+  }, SHOW_MS);
+}
+
+// tap the PAR-DION title for another round
+document.querySelector(".hero h1").addEventListener("click", () => {
+  if (document.body.classList.contains("phosphor")) laserShow();
+});
 
 document.addEventListener("keydown", (e) => KEYS[e.key] && press(KEYS[e.key]));
 

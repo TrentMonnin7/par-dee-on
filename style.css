@@ -342,6 +342,29 @@ body.phosphor .random-btn { color: var(--pink); }
 body.phosphor .play { box-shadow: 0 5px 0 #4f7a00; }
 body.phosphor { text-shadow: 0 0 6px rgb(57 255 20 / 0.35); }
 
+/* Laser show (Par-Dion mode) */
+.lasers { position: fixed; inset: 0; z-index: 7; overflow: hidden; pointer-events: none; }
+.strobe { position: absolute; inset: 0; background: #fff; opacity: 0; animation: strobe 0.4s steps(1) 8; }
+@keyframes strobe { 0% { opacity: 0.45; } 22% { opacity: 0; } }
+.beam {
+  position: absolute;
+  width: 160vmax;
+  height: 3px;
+  background: linear-gradient(90deg, #fff, var(--c) 6%, var(--c) 70%, transparent);
+  box-shadow: 0 0 8px 2px var(--c), 0 0 24px 6px var(--c);
+  opacity: 0;
+  mix-blend-mode: screen;
+  animation: sweep 1.3s ease-in-out 2 alternate both;
+}
+.beam.from-right { background: linear-gradient(270deg, #fff, var(--c) 6%, var(--c) 70%, transparent); }
+@keyframes sweep {
+  0%   { transform: rotate(var(--from)); opacity: 0; }
+  12%  { opacity: 0.95; }
+  88%  { opacity: 0.95; }
+  100% { transform: rotate(var(--to)); opacity: 0.2; }
+}
+body.phosphor .hero h1 { cursor: pointer; }
+
 /* Footer */
 .footer {
   padding: 28px 24px 40px;
@@ -473,6 +496,7 @@ body.booting #library { visibility: hidden; }
   .rules { animation: none; }
   .slot.landed .bezel { animation: none; }
   .cab, .random-btn { transition: none; }
+  .lasers { display: none; }
 }
 
 /* Music toggle */
