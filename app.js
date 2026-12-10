@@ -7,6 +7,9 @@ const newTab = document.getElementById("newtab");
 
 const NUMBER_WORDS = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 
+// The cheat code (arcade.js) renames the hub to Par-Dion while it's on
+const appName = () => (localStorage.getItem("pdo-phosphor") === "on" ? "Par-Dion" : "Par-Dee-On");
+
 function el(tag, props = {}, children = []) {
   const node = Object.assign(document.createElement(tag), props);
   node.append(...children);
@@ -173,7 +176,7 @@ window.addEventListener("pageshow", syncMusic);
 // ---- Boot screen ----
 const boot = document.getElementById("boot");
 const BOOT_LINES = [
-  "PAR-DEE-ON BIOS V1.0",
+  `${appName().toUpperCase()} BIOS V1.0`,
   "CHECKING MEMORY........ OK",
   "WARMING UP CRT......... OK",
   `LOADING GAMES.......... ${GAMES.length} FOUND`,
@@ -237,7 +240,7 @@ function showLibrary() {
   frame.src = "about:blank"; // stops the game (and its audio)
   player.hidden = true;
   library.hidden = false;
-  document.title = "Par-Dee-On";
+  document.title = appName();
   syncMusic();
 }
 
@@ -246,7 +249,7 @@ function showGame(game) {
   newTab.href = game.url;
   library.hidden = true;
   player.hidden = false;
-  document.title = `${game.title} · Par-Dee-On`;
+  document.title = `${game.title} · ${appName()}`;
   syncMusic(); // pause the music while a game is on
 
   // Loading screen until the game has loaded (and at least long enough to read it)
