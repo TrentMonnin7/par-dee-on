@@ -149,7 +149,14 @@ function renderLibrary() {
 // starts from the boot screen's PRESS START button (or the music toggle).
 const music = document.getElementById("music");
 const musicToggle = document.getElementById("music-toggle");
-music.volume = 0.6;
+// Par-Dion mode (the cheat code) swaps the ambient song for a heavy metal loop
+function pickTrack() {
+  const metal = appName() === "Par-Dion";
+  const src = metal ? "audio/par-dion-metal.mp3" : "audio/system-initialization.mp3";
+  if (music.getAttribute("src") !== src) music.src = src; // also stops whatever was playing
+  music.volume = metal ? 0.5 : 0.6;
+}
+pickTrack();
 let musicOn = localStorage.getItem("pdo-music") !== "off";
 
 function setMusic(on, remember = true) {

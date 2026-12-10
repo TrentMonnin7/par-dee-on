@@ -198,7 +198,8 @@ resetIdle();
 // ---- 6. Cheat code ----
 // ← → ← → B A on a keyboard, or on a phone: swipe left, right, left, right,
 // then tap twice. Toggles PHOSPHOR MODE, a green monochrome-monitor look
-// that also renames the hub to PAR-DION, until the code is entered again.
+// that also renames the hub to PAR-DION and plays a heavy metal loop, until
+// the code is entered again.
 const CODE = ["L", "R", "L", "R", "B", "A"];
 const KEYS = { ArrowLeft: "L", ArrowRight: "R", b: "B", B: "B", a: "A", A: "A" };
 let entered = [];
@@ -219,7 +220,10 @@ function setPhosphor(on, announce) {
   localStorage.setItem("pdo-phosphor", on ? "on" : "off");
   document.querySelectorAll("[data-app-name]").forEach((node) => (node.textContent = appName().toUpperCase()));
   if (player.hidden) document.title = appName();
+  pickTrack();
   if (!announce) return;
+  if (on) setMusic(true); // the metal kicks in even if the music was off
+  else syncMusic(); // back to the ambient song if music is on
   toast(on ? "CHEAT ACCEPTED! WELCOME TO PAR-DION" : "PHOSPHOR MODE OFF");
   jingle(on
     ? [[392, 0], [523, 0.08], [659, 0.16], [784, 0.24], [1047, 0.32], [1319, 0.4]]
