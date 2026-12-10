@@ -196,11 +196,11 @@ document.addEventListener("visibilitychange", () => {
 resetIdle();
 
 // ---- 6. Cheat code ----
-// ↑ ↑ ↓ ↓ ← → ← → B A on a keyboard, or on a phone: swipe up, up, down, down,
-// left, right, left, right, then tap twice. Toggles PHOSPHOR MODE, a green
+// ← → ← → B A on a keyboard, or on a phone: swipe left, right, left, right,
+// then tap twice. Toggles PHOSPHOR MODE, a green
 // monochrome-monitor look that stays on until the code is entered again.
-const CODE = ["U", "U", "D", "D", "L", "R", "L", "R", "B", "A"];
-const KEYS = { ArrowUp: "U", ArrowDown: "D", ArrowLeft: "L", ArrowRight: "R", b: "B", B: "B", a: "A", A: "A" };
+const CODE = ["L", "R", "L", "R", "B", "A"];
+const KEYS = { ArrowLeft: "L", ArrowRight: "R", b: "B", B: "B", a: "A", A: "A" };
 let entered = [];
 
 function press(input) {
