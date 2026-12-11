@@ -37,29 +37,70 @@ a:hover { color: #fff; }
   html { scroll-behavior: auto; }
 }
 
-/* Top bar */
+/* Top bar: sticky, with the music volume in the middle */
 .topbar {
-  max-width: 1160px;
-  margin: 0 auto;
-  padding: 20px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  padding: 4px max(14px, calc((100% - 1112px) / 2));
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
+  background: rgb(7 6 13 / 0.92);
+  border-bottom: 2px dashed var(--panel-edge);
   font-family: var(--pixel);
   font-size: 12px;
 }
 .topbar span span { color: var(--text); }
 .p1 { color: var(--pink); }
 .p2 { color: var(--cyan); }
-.select { padding: 14px 4px; text-decoration: none; color: var(--yellow); }
+.volume { display: flex; align-items: center; gap: 6px; }
+.speaker {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--yellow);
+  cursor: pointer;
+}
+.speaker svg { width: 20px; height: 20px; }
+.speaker .mute-x, .speaker.muted .wave1, .speaker.muted .wave2 { display: none; }
+.speaker.muted .mute-x { display: inline; }
+.speaker.muted { color: var(--dim); }
+.vol-steps {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 40px;
+  padding: 4px 4px 8px;
+  cursor: pointer;
+  touch-action: none; /* dragging sets the volume instead of scrolling */
+}
+.vol-steps .step { width: 8px; background: #2a2350; }
+.vol-steps .step:nth-child(1) { height: 6px; }
+.vol-steps .step:nth-child(2) { height: 8px; }
+.vol-steps .step:nth-child(3) { height: 11px; }
+.vol-steps .step:nth-child(4) { height: 13px; }
+.vol-steps .step:nth-child(5) { height: 16px; }
+.vol-steps .step:nth-child(6) { height: 18px; }
+.vol-steps .step:nth-child(7) { height: 21px; }
+.vol-steps .step:nth-child(8) { height: 23px; }
+.vol-steps .step:nth-child(9) { height: 26px; }
+.vol-steps .step:nth-child(10) { height: 28px; }
+.vol-steps .step.lit { background: #7cff4f; }
+.vol-steps .step.lit:nth-child(n+7) { background: var(--yellow); }
+.vol-steps .step.lit:nth-child(n+9) { background: var(--pink); }
+.vol-steps:focus-visible, .speaker:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
 /* Hero */
 .hero {
   max-width: 1160px;
   margin: 0 auto;
-  padding: 72px 24px 64px;
+  padding: 56px 24px 40px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -75,8 +116,6 @@ a:hover { color: #fff; }
   color: var(--yellow);
   text-shadow: 0.06em 0.06em 0 var(--pink), 0.12em 0.12em 0 #00a6b4;
 }
-.lede { margin: 0; font-size: 28px; line-height: 1.2; max-width: 640px; color: var(--muted); }
-.coin { margin: 0; font-family: var(--pixel); font-size: 16px; line-height: 1.5; color: var(--cyan); }
 
 /* Chunky arcade buttons */
 .press-start, .play {
@@ -95,7 +134,7 @@ a:hover { color: #fff; }
 .press-start:hover { color: #fff; transform: translateY(4px); box-shadow: 0 2px 0 #7a0a4a; }
 
 /* Game cabinets */
-.games { max-width: 1160px; margin: 0 auto; padding: 24px 24px 80px; scroll-margin-top: 16px; }
+.games { max-width: 1160px; margin: 0 auto; padding: 24px 24px 80px; scroll-margin-top: 60px; }
 .games h2 {
   margin: 0 0 32px;
   text-align: center;
@@ -503,25 +542,6 @@ body.booting #library { visibility: hidden; }
   .lasers { display: none; }
 }
 
-/* Music toggle */
-.music-toggle {
-  position: fixed;
-  right: calc(16px + env(safe-area-inset-right));
-  bottom: calc(16px + env(safe-area-inset-bottom));
-  z-index: 5;
-  padding: 12px 14px;
-  border: 2px solid var(--panel-edge);
-  border-radius: 6px;
-  background: var(--panel);
-  color: var(--text);
-  font-family: var(--pixel);
-  font-size: 10px;
-  cursor: pointer;
-}
-.music-toggle:hover { border-color: var(--yellow); color: var(--yellow); }
-.music-toggle[aria-pressed="true"] { color: #7cff4f; }
-body:has(#player:not([hidden])) .music-toggle { display: none; }
-
 /* Player */
 /* Fixed to the screen, so it never inherits a scroll offset from the library; the
    padding keeps the game clear of the status bar, notch and home indicator. */
@@ -602,8 +622,6 @@ body:has(#player:not([hidden])) .music-toggle { display: none; }
 
 @media (max-width: 600px) {
   #fullscreen, .player-title { display: none; }
-  .topbar { font-size: 10px; }
-  .select { display: none; }
-  .hero { padding: 40px 20px 48px; gap: 20px; }
-  .lede { font-size: 24px; }
+  .topbar { font-size: 9px; }
+  .hero { padding: 36px 20px 32px; }
 }

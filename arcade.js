@@ -282,6 +282,7 @@ document.addEventListener("keydown", (e) => KEYS[e.key] && press(KEYS[e.key]));
 let touchStart = null;
 document.addEventListener("touchstart", (e) => {
   const t = e.touches[0];
+  if (e.target.closest?.(".volume")) return (touchStart = null); // dragging the volume isn't a swipe
   touchStart = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null;
 }, { passive: true });
 document.addEventListener("touchend", (e) => {

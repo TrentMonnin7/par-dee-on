@@ -20,7 +20,7 @@ Import this repo in Vercel (Add New → Project). There are no settings to chang
 
 ## Music
 
-`audio/system-initialization.mp3` plays after the visitor presses START on the boot screen (browsers block sound until a click). It pauses while a game is open, and the ♪ MUSIC button in the corner turns it on or off; the choice is remembered. The boot screen shows once per browser session. Clicking PLAY makes an arcade button click sound (generated in the browser, no file), unless the visitor turned the sound off.
+`audio/system-initialization.mp3` plays after the visitor presses START on the boot screen (browsers block sound until a click). It pauses while a game is open, and the volume control in the sticky top bar sets it: tap or drag the 10 steps to set the level (which also sets the sound effects), or tap the speaker to mute. Both choices are remembered. The boot screen shows once per browser session. Clicking PLAY makes an arcade button click sound (generated in the browser, no file), unless the visitor turned the sound off.
 
 ## Arcade extras (`arcade.js`)
 

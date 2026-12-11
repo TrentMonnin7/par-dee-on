@@ -79,6 +79,9 @@ function cabinet(game) {
 // ---- Sound effects (made in the browser, no files) ----
 let sfx;
 const soundOn = () => localStorage.getItem("pdo-music") !== "off"; // off when they chose no sound
+// the volume steps (1-10) set the sound effects too; 6 is the original loudness
+const volumeLevel = () => Number(localStorage.getItem("pdo-volume")) || 6;
+const sfxScale = () => volumeLevel() / 6;
 
 function audio() {
   sfx ||= new (window.AudioContext || window.webkitAudioContext)();
@@ -95,7 +98,7 @@ function tone(type, f0, f1, start, len, vol) {
   osc.type = type;
   osc.frequency.setValueAtTime(f0, t);
   if (f1 !== f0) osc.frequency.exponentialRampToValueAtTime(f1, t + len);
-  gain.gain.setValueAtTime(vol, t);
+  gain.gain.setValueAtTime(vol * sfxScale(), t);
   gain.gain.exponentialRampToValueAtTime(0.0001, t + len);
   osc.connect(gain).connect(ctx.destination);
   osc.start(t);
@@ -118,7 +121,7 @@ function clickSound() {
   click.buffer = buf;
   hp.type = "highpass";
   hp.frequency.value = 2500;
-  clickGain.gain.setValueAtTime(0.5, now);
+  clickGain.gain.setValueAtTime(0.5 * sfxScale(), now);
   clickGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.025);
   click.connect(hp).connect(clickGain).connect(ctx.destination);
   click.start(now);
@@ -140,13 +143,11 @@ grid.addEventListener("click", (e) => {
 
 function renderLibrary() {
   grid.replaceChildren(...GAMES.map(cabinet));
-  const word = NUMBER_WORDS[GAMES.length];
-  if (word) document.getElementById("game-count").textContent = `${word} party`;
 }
 
 // ---- Music ----
 // Browsers only allow sound after the visitor clicks something, so the music
-// starts from the boot screen's PRESS START button (or the music toggle).
+// starts from the boot screen's PRESS START button (or the volume control).
 const music = document.getElementById("music");
 const musicToggle = document.getElementById("music-toggle");
 // Par-Dion mode (the cheat code) swaps the ambient song for a heavy metal loop
@@ -154,7 +155,13 @@ function pickTrack() {
   const metal = appName() === "Par-Dion";
   const src = metal ? "audio/par-dion-metal.mp3" : "audio/system-initialization.mp3";
   if (music.getAttribute("src") !== src) music.src = src; // also stops whatever was playing
-  music.volume = metal ? 0.5 : 0.6;
+  applyVolume();
+}
+
+// level 6 of 10 is the loudness the songs had before the volume control
+function applyVolume() {
+  const full = appName() === "Par-Dion" ? 0.85 : 1;
+  music.volume = full * volumeLevel() / 10;
 }
 pickTrack();
 let musicOn = localStorage.getItem("pdo-music") !== "off";
@@ -162,10 +169,57 @@ let musicOn = localStorage.getItem("pdo-music") !== "off";
 function setMusic(on, remember = true) {
   musicOn = on;
   if (remember) localStorage.setItem("pdo-music", on ? "on" : "off");
-  musicToggle.textContent = on ? "♪ MUSIC: ON" : "♪ MUSIC: OFF";
   musicToggle.setAttribute("aria-pressed", String(on));
+  musicToggle.ariaLabel = on ? "Mute music" : "Turn music on";
+  musicToggle.classList.toggle("muted", !on);
+  drawVolume();
   syncMusic();
 }
+
+// ---- Volume steps: the staircase in the top bar ----
+const volumeSteps = document.getElementById("volume-steps");
+volumeSteps.append(...Array.from({ length: 10 }, () => el("span", { className: "step" })));
+
+function drawVolume() {
+  const level = volumeLevel();
+  [...volumeSteps.children].forEach((step, i) => step.classList.toggle("lit", musicOn && i < level));
+  volumeSteps.setAttribute("aria-valuenow", String(level));
+  volumeSteps.setAttribute("aria-valuetext", musicOn ? `${level} of 10` : `muted, ${level} of 10`);
+}
+
+function setVolume(level) {
+  level = Math.min(10, Math.max(1, Math.round(level)));
+  localStorage.setItem("pdo-volume", String(level));
+  applyVolume();
+  if (!musicOn) setMusic(true); // picking a level turns the music back on
+  else drawVolume();
+}
+
+// tap a step, or drag across them
+function levelAt(clientX) {
+  const steps = [...volumeSteps.children];
+  const hit = steps.findIndex((step) => clientX <= step.getBoundingClientRect().right);
+  return hit === -1 ? 10 : hit + 1;
+}
+volumeSteps.addEventListener("pointerdown", (e) => {
+  volumeSteps.setPointerCapture(e.pointerId);
+  setVolume(levelAt(e.clientX));
+});
+volumeSteps.addEventListener("pointermove", (e) => {
+  if (volumeSteps.hasPointerCapture(e.pointerId)) {
+    const level = levelAt(e.clientX);
+    if (level !== volumeLevel()) setVolume(level);
+  }
+});
+volumeSteps.addEventListener("keydown", (e) => {
+  const change = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+  if (e.key === "Home" || e.key === "End") setVolume(e.key === "Home" ? 1 : 10);
+  else if (change) setVolume(volumeLevel() + change);
+  else return;
+  e.preventDefault();
+  e.stopPropagation(); // arrow keys here don't count toward the cheat code
+});
+drawVolume();
 
 function syncMusic() {
   // only while the library is on screen: not during a game, and not when the
@@ -209,7 +263,6 @@ function finishBoot(withSound) {
   if (booting) return;
   booting = true;
   sessionStorage.setItem("pdo-booted", "1");
-  musicToggle.hidden = false;
   setMusic(withSound);
   const fast = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // glitchy flicker, then the screen switches off, then the library flickers on
@@ -330,13 +383,12 @@ route();
 
 // Boot once per browser session, and not when opening a game link directly.
 if (sessionStorage.getItem("pdo-booted") || location.hash.startsWith("#/play/")) {
-  musicToggle.hidden = false;
   const wanted = musicOn;
   setMusic(false, false); // can't autoplay without a click
   if (wanted) {
     // They had music on: resume it on their first click anywhere (except the toggle).
     const resume = (e) => {
-      if (e.target.closest("#music-toggle")) return;
+      if (e.target.closest(".volume")) return; // the volume control handles its own taps
       document.removeEventListener("pointerdown", resume);
       setMusic(true);
     };
