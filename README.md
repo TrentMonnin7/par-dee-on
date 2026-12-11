@@ -4,7 +4,7 @@ A library of my web games. Each game is deployed separately on Vercel; this site
 
 ## Adding a game
 
-Add an entry to `games.js`. Put its cover art in `thumbnails/` and set `thumb` (square or 3:2 images fit the cabinet screen best); the cabinets have no title strip, so use art that shows the game's name; without art the screen shows the name in pixel text. If a game won't load inside the hub, set `embed: false` and its cabinet opens the game in a new tab. A game can hide the hub's top bar (EXIT, FULLSCREEN, NEW TAB) while a round is being played by sending `window.parent.postMessage({ type: "par-dee-on:playing", playing: true }, "*")`, and bring it back with `playing: false`. Top of the Dome hides it from START GAME until the results screen.
+Add an entry to `games.js`. Put its cover art in `thumbnails/` and set `thumb` (square or 3:2 images fit the cabinet screen best); the cabinets have no title strip, so use art that shows the game's name; without art the screen shows the name in pixel text. If a game won't load inside the hub, set `embed: false` and its cabinet opens the game in a new tab. While a game is open, the hub shows only a small floating menu button in the top-left corner (EXIT, FULLSCREEN, NEW TAB), so the game gets the whole screen. A game can hide that button too while a round is being played by sending `window.parent.postMessage({ type: "par-dee-on:playing", playing: true }, "*")`, and bring it back with `playing: false`. Top of the Dome hides it from START GAME until the results screen.
 
 ## Running it locally
 

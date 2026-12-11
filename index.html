@@ -103,12 +103,16 @@
 
   <!-- Player view -->
   <div id="player" hidden>
-    <nav class="player-bar">
-      <a href="#/" class="bar-btn">◀ EXIT</a>
-      <span id="player-title" class="player-title"></span>
-      <span class="spacer"></span>
-      <button id="fullscreen" class="bar-btn" type="button">FULLSCREEN</button>
-      <a id="newtab" class="bar-btn" target="_blank" rel="noopener">NEW TAB ↗</a>
+    <!-- A small floating menu button instead of a bar, so the game gets the whole screen -->
+    <nav class="player-controls" aria-label="Game menu">
+      <button id="controls-toggle" class="ctl-toggle" type="button" aria-expanded="false" aria-controls="controls-menu" aria-label="Game menu">
+        <svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="2" width="10" height="2" fill="currentColor"/><rect x="1" y="5" width="10" height="2" fill="currentColor"/><rect x="1" y="8" width="10" height="2" fill="currentColor"/></svg>
+      </button>
+      <div id="controls-menu" class="ctl-menu" hidden>
+        <a href="#/" class="bar-btn">◀ EXIT</a>
+        <button id="fullscreen" class="bar-btn" type="button">FULLSCREEN</button>
+        <a id="newtab" class="bar-btn" target="_blank" rel="noopener">NEW TAB ↗</a>
+      </div>
     </nav>
     <div class="stage">
       <iframe id="frame" title="Game" allow="fullscreen; autoplay; gamepad; clipboard-write; microphone; accelerometer; gyroscope; magnetometer" allowfullscreen></iframe>

@@ -545,23 +545,52 @@ body.booting #library { visibility: hidden; }
 
 /* Player */
 /* Fixed to the screen, so it never inherits a scroll offset from the library; the
-   padding keeps the game clear of the status bar, notch and home indicator. */
+   padding keeps the game clear of the status bar and notch. The game runs down to
+   the bottom edge, under the thin home indicator, so no strip is left empty there. */
 #player {
   position: fixed;
   inset: 0;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
 }
-.player-bar {
+.player-controls {
+  position: absolute;
+  z-index: 3;
+  top: calc(env(safe-area-inset-top) + 8px);
+  left: calc(env(safe-area-inset-left) + 8px);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
-  padding: 8px 12px;
-  background: var(--panel);
-  border-bottom: 4px solid var(--panel-edge);
+  transition: opacity 0.4s;
 }
+.player-controls.dim { opacity: 0.45; }
+.ctl-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 2px solid var(--panel-edge);
+  border-radius: 8px;
+  background: rgb(21 17 42 / 0.85);
+  color: var(--text);
+  cursor: pointer;
+}
+.ctl-toggle svg { width: 18px; height: 18px; }
+.ctl-toggle[aria-expanded="true"] { border-color: var(--yellow); color: var(--yellow); }
+.ctl-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: calc(100vw - 80px);
+  padding: 6px;
+  background: rgb(21 17 42 / 0.95);
+  border: 2px solid var(--panel-edge);
+  border-radius: 8px;
+}
+.ctl-menu .bar-btn { background: var(--bg); }
 .bar-btn {
   padding: 10px 14px;
   border: 2px solid var(--panel-edge);
@@ -574,10 +603,8 @@ body.booting #library { visibility: hidden; }
   cursor: pointer;
 }
 .bar-btn:hover { border-color: var(--yellow); color: var(--yellow); }
-.player-title { font-family: var(--pixel); font-size: 12px; color: var(--yellow); margin-left: 8px; }
-.spacer { flex: 1; }
 #player { background: var(--bg); }
-#player.no-bar .player-bar { display: none; }
+#player.no-bar .player-controls { display: none; }
 .stage { position: relative; flex: 1; display: flex; }
 #frame { flex: 1; width: 100%; border: 0; background: #000; }
 
@@ -622,7 +649,7 @@ body.booting #library { visibility: hidden; }
 .loading-wait { margin: 0; font-family: var(--pixel); font-size: 12px; color: var(--cyan); }
 
 @media (max-width: 600px) {
-  #fullscreen, .player-title { display: none; }
+  #fullscreen { display: none; }
   .topbar { font-size: 9px; }
   .hero { padding: 36px 20px 32px; }
 }

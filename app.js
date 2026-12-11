@@ -2,7 +2,6 @@ const grid = document.getElementById("grid");
 const library = document.getElementById("library");
 const player = document.getElementById("player");
 const frame = document.getElementById("frame");
-const playerTitle = document.getElementById("player-title");
 const newTab = document.getElementById("newtab");
 
 const NUMBER_WORDS = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
@@ -306,9 +305,9 @@ function showLibrary() {
 }
 
 function showGame(game) {
-  playerTitle.textContent = game.title.toUpperCase();
   newTab.href = game.url;
   player.classList.remove("no-bar");
+  setControlsOpen(false);
   library.hidden = true;
   player.hidden = false;
   document.title = `${game.title} · ${appName()}`;
@@ -364,7 +363,29 @@ function route() {
   }
 }
 
-// While a round is being played, a game can hide the top bar so it fills the screen:
+// ---- Floating game menu (EXIT, FULLSCREEN, NEW TAB) ----
+// It sits over the corner of the game instead of taking a strip of the screen.
+// It dims after a few seconds, and the menu closes itself if left open.
+const controls = document.querySelector(".player-controls");
+const controlsToggle = document.getElementById("controls-toggle");
+const controlsMenu = document.getElementById("controls-menu");
+let controlsTimer;
+
+function setControlsOpen(open) {
+  controlsMenu.hidden = !open;
+  controlsToggle.setAttribute("aria-expanded", String(open));
+  controls.classList.remove("dim");
+  clearTimeout(controlsTimer);
+  controlsTimer = setTimeout(() => {
+    controlsMenu.hidden = true;
+    controlsToggle.setAttribute("aria-expanded", "false");
+    controls.classList.add("dim");
+  }, open ? 5000 : 2500);
+}
+controlsToggle.addEventListener("click", () => setControlsOpen(controlsMenu.hidden));
+controlsMenu.addEventListener("click", () => setControlsOpen(false));
+
+// While a round is being played, a game can hide the menu button entirely:
 // it sends postMessage({ type: "par-dee-on:playing", playing: true }), then
 // playing: false when the round is over to bring the bar back. Only the game in the
 // player frame is listened to.
