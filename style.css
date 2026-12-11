@@ -450,6 +450,7 @@ body.phosphor .hero h1 { cursor: pointer; }
   color: var(--yellow);
   text-shadow: 0.06em 0.06em 0 var(--pink), 0.12em 0.12em 0 #00a6b4;
 }
+.boot-coin { margin: -8px 0 0; font-family: var(--pixel); font-size: 16px; line-height: 1.5; color: var(--cyan); }
 .boot .press-start { border: 0; cursor: pointer; }
 .boot-silent {
   padding: 12px;
