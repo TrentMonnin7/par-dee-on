@@ -82,8 +82,8 @@ const GAMES = [
     thumb: "thumbnails/outlawed.webp",
   },
   {
-    id: "super-speech",
-    title: "Super Speech",
+    id: "masked-meanings",
+    title: "Masked Meanings",
     url: "https://bubble-trouble-gold.vercel.app",
     players: "2-10",
     equipment: "Phone Only!",
@@ -99,6 +99,6 @@ const GAMES = [
       "Rapid Fire: crack as many as you can in 60 seconds. First to 50.",
       "Superpowers and Silencer strikes can pop up between phrases. Ties go to a Final Showdown.",
     ],
-    thumb: "thumbnails/super-speech.webp",
+    thumb: "thumbnails/masked-meanings.webp",
   },
 ];
