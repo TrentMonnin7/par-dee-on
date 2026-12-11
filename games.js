@@ -101,4 +101,23 @@ const GAMES = [
     ],
     thumb: "thumbnails/masked-meanings.webp",
   },
+  {
+    id: "behind-curtain-one",
+    title: "Behind Curtain One",
+    url: "https://behind-curtain-one.vercel.app",
+    players: "4+",
+    equipment: "Phone Only!",
+    description:
+      "A 1970s TV game show for two teams on one shared phone. Both Clue Givers see the same secret word, then take turns giving one-word clues until a Guesser cracks it.",
+    tagline: "One word. One guess. Big points.",
+    rules: [
+      "Split into two teams. Each team has a Clue Giver and a Guesser; bigger teams take turns in those seats.",
+      "Both Clue Givers see the same secret word while the Guessers look away.",
+      "The starting team's Clue Giver says exactly one word, and their Guesser gets one spoken guess.",
+      "Wrong? The other team gives a different one-word clue and gets one guess. Teams keep alternating, and Guessers can use clues from both teams.",
+      "No parts of the answer, spelling, initials, gestures or sounds. The host taps Correct or Incorrect.",
+      "Each round starts at 10 points. Every miss knocks off a point, and a correct guess wins what's left. Ten misses and nobody scores.",
+      "First team to the winning score (15, 25 or 50) wins. Roles swap and the other team starts each new round.",
+    ],
+  },
 ];
