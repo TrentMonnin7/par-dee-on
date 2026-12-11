@@ -85,7 +85,7 @@ const GAMES = [
     id: "super-speech",
     title: "Super Speech",
     url: "https://bubble-trouble-gold.vercel.app",
-    players: "4-10",
+    players: "2-10",
     equipment: "Phone Only!",
     description:
       "A superhero party game for one shared phone. Read scrambled phrases out loud until the real phrase pops out (KNOW EYE DEER = NO IDEA), while The Silencer tries to sabotage you.",
