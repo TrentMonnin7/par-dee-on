@@ -119,5 +119,6 @@ const GAMES = [
       "Each round starts at 10 points. Every miss knocks off a point, and a correct guess wins what's left. Ten misses and nobody scores.",
       "First team to the winning score (15, 25 or 50) wins. Roles swap and the other team starts each new round.",
     ],
+    thumb: "thumbnails/behind-curtain-one.webp",
   },
 ];
